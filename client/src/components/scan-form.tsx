@@ -21,14 +21,40 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { Checkbox } from "@/components/ui/checkbox";
 import { Card, CardContent } from "@/components/ui/card";
 import { Loader2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
-const scanTypes = [
-  { id: "nmap", name: "Nmap Scan" },
-  { id: "zap", name: "ZAP Scan" },
-  { id: "openvas", name: "OpenVAS Scan" },
+const scanEngines = [
+  { 
+    id: "nmap",
+    name: "Nmap Scan",
+    description: "Network exploration and security scanning",
+    options: [
+      { id: "os", label: "OS Version Detection" },
+      { id: "ports", label: "Open Ports Scan" },
+      { id: "version", label: "Service Version Detection" }
+    ]
+  },
+  { 
+    id: "zap",
+    name: "ZAP Scan",
+    description: "Web application security scanner",
+    options: [
+      { id: "active", label: "Active Scan" },
+      { id: "ajax", label: "Ajax Spider" },
+      { id: "spider", label: "Traditional Spider" }
+    ]
+  },
+  { 
+    id: "openvas",
+    name: "OpenVAS Scan",
+    description: "Comprehensive vulnerability assessment",
+    options: [
+      { id: "full", label: "Full System Scan" }
+    ]
+  }
 ];
 
 type ScanFormProps = {
@@ -39,6 +65,8 @@ type ScanFormProps = {
 export function ScanForm({ onScanStart, onScanComplete }: ScanFormProps) {
   const [progress, setProgress] = useState(0);
   const [scanning, setScanning] = useState(false);
+  const [selectedEngine, setSelectedEngine] = useState("");
+  const [selectedOptions, setSelectedOptions] = useState<string[]>([]);
   const { toast } = useToast();
   const [_, setLocation] = useLocation();
 
@@ -50,7 +78,31 @@ export function ScanForm({ onScanStart, onScanComplete }: ScanFormProps) {
     },
   });
 
+  const handleEngineChange = (engineId: string) => {
+    setSelectedEngine(engineId);
+    setSelectedOptions([]);
+    form.setValue("scanType", engineId);
+  };
+
+  const toggleOption = (optionId: string) => {
+    setSelectedOptions(prev => {
+      if (prev.includes(optionId)) {
+        return prev.filter(id => id !== optionId);
+      }
+      return [...prev, optionId];
+    });
+  };
+
   const mockScan = async () => {
+    if (selectedOptions.length === 0) {
+      toast({
+        title: "Error",
+        description: "Please select at least one scan option",
+        variant: "destructive"
+      });
+      return;
+    }
+
     setScanning(true);
     onScanStart();
 
@@ -99,20 +151,20 @@ export function ScanForm({ onScanStart, onScanComplete }: ScanFormProps) {
               name="scanType"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Scan Type</FormLabel>
+                  <FormLabel>Scan Engine</FormLabel>
                   <Select
-                    onValueChange={field.onChange}
+                    onValueChange={(value) => handleEngineChange(value)}
                     defaultValue={field.value}
                   >
                     <FormControl>
                       <SelectTrigger>
-                        <SelectValue placeholder="Select a scan type" />
+                        <SelectValue placeholder="Select a scan engine" />
                       </SelectTrigger>
                     </FormControl>
                     <SelectContent>
-                      {scanTypes.map((type) => (
-                        <SelectItem key={type.id} value={type.id}>
-                          {type.name}
+                      {scanEngines.map((engine) => (
+                        <SelectItem key={engine.id} value={engine.id}>
+                          {engine.name}
                         </SelectItem>
                       ))}
                     </SelectContent>
@@ -121,6 +173,31 @@ export function ScanForm({ onScanStart, onScanComplete }: ScanFormProps) {
                 </FormItem>
               )}
             />
+
+            {selectedEngine && (
+              <div className="space-y-4">
+                <FormLabel>Scan Options</FormLabel>
+                <div className="grid gap-4">
+                  {scanEngines
+                    .find(engine => engine.id === selectedEngine)
+                    ?.options.map(option => (
+                      <div key={option.id} className="flex items-center space-x-2">
+                        <Checkbox
+                          id={option.id}
+                          checked={selectedOptions.includes(option.id)}
+                          onCheckedChange={() => toggleOption(option.id)}
+                        />
+                        <label
+                          htmlFor={option.id}
+                          className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+                        >
+                          {option.label}
+                        </label>
+                      </div>
+                    ))}
+                </div>
+              </div>
+            )}
 
             {scanning ? (
               <div className="space-y-4">
