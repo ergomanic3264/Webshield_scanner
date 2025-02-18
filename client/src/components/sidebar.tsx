@@ -20,7 +20,7 @@ export function Sidebar() {
       <Button
         variant="ghost"
         size="icon"
-        className="fixed top-4 left-4 z-50 lg:hidden"
+        className="fixed top-4 right-4 z-50 lg:hidden"
         onClick={() => setIsOpen(!isOpen)}
       >
         <Menu className="h-6 w-6" />
@@ -28,8 +28,8 @@ export function Sidebar() {
 
       <div
         className={cn(
-          "fixed top-0 left-0 h-full bg-sidebar/95 backdrop-blur w-64 transform transition-transform duration-200 ease-in-out z-40 border-r border-border/40",
-          isOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"
+          "fixed top-0 right-0 h-full bg-sidebar/95 backdrop-blur w-64 transform transition-transform duration-200 ease-in-out z-40 border-l border-border/40",
+          isOpen ? "translate-x-0" : "translate-x-full lg:translate-x-0"
         )}
       >
         <div className="flex items-center gap-2 p-6 border-b border-border/40">

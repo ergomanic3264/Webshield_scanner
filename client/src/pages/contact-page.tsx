@@ -6,7 +6,7 @@ export default function ContactPage() {
   return (
     <div className="min-h-screen bg-background relative">
       <MatrixBackground />
-      <main className="max-w-screen-xl mx-auto px-4 py-8 lg:pl-72">
+      <main className="max-w-screen-xl mx-auto px-4 py-8 lg:pr-72">
         <Card className="bg-card/50 backdrop-blur">
           <CardHeader>
             <div className="flex items-center gap-2 mb-4">
@@ -20,7 +20,7 @@ export default function ContactPage() {
                 Have questions about WebShield Scanner? We're here to help.
                 Contact us through any of the following channels:
               </p>
-              
+
               <div className="grid gap-4">
                 <div className="flex items-center gap-2">
                   <Mail className="h-5 w-5 text-primary" />

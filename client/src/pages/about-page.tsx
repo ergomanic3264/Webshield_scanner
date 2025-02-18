@@ -6,7 +6,7 @@ export default function AboutPage() {
   return (
     <div className="min-h-screen bg-background relative">
       <MatrixBackground />
-      <main className="max-w-screen-xl mx-auto px-4 py-8 lg:pl-72">
+      <main className="max-w-screen-xl mx-auto px-4 py-8 lg:pr-72">
         <Card className="bg-card/50 backdrop-blur">
           <CardHeader>
             <div className="flex items-center gap-2 mb-4">
