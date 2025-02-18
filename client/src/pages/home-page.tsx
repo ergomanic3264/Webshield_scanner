@@ -1,12 +1,11 @@
 import { useState } from "react";
 import { ScanForm } from "@/components/scan-form";
 import { useAuth } from "@/hooks/use-auth";
-import { Button } from "@/components/ui/button";
-import { Shield, LogOut } from "lucide-react";
+import { Shield } from "lucide-react";
 import { MatrixBackground } from "@/components/matrix-background";
 
 export default function HomePage() {
-  const { user, logoutMutation } = useAuth();
+  const { user } = useAuth();
   const [activeScan, setActiveScan] = useState(false);
 
   return (
@@ -17,17 +16,10 @@ export default function HomePage() {
           <div className="flex h-16 items-center justify-between">
             <div className="flex items-center space-x-2 lg:hidden">
               <Shield className="h-8 w-8 text-primary" />
-              <span className="text-xl font-bold">WebShield Scanner</span>
+              <span className="text-xl font-bold">Scanning for Threats</span>
             </div>
             <div className="flex items-center space-x-4 ml-auto">
               <span>Welcome, {user?.username}</span>
-              <Button
-                variant="ghost"
-                size="icon"
-                onClick={() => logoutMutation.mutate()}
-              >
-                <LogOut className="h-5 w-5" />
-              </Button>
             </div>
           </div>
         </div>
@@ -35,7 +27,7 @@ export default function HomePage() {
 
       <main className="max-w-screen-xl mx-auto px-4 py-8 lg:pr-72">
         <div className="text-center mb-12">
-          <h1 className="text-4xl font-bold mb-4">WebShield Scanner</h1>
+          <h1 className="text-4xl font-bold mb-4">Scanning for Threats</h1>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
             Protecting Your Online Presence
           </p>

@@ -20,15 +20,39 @@ export default function ScanResults() {
   };
 
   const generatePDF = () => {
-    // Mock PDF generation
-    console.log("Generating PDF report...");
+    // Create the report content
+    const reportContent = `
+      Scan Results Report
+      Generated on: ${new Date().toLocaleString()}
+
+      Summary:
+      - High Risk Vulnerabilities: ${mockResults.high}
+      - Medium Risk Vulnerabilities: ${mockResults.medium}
+      - Low Risk Vulnerabilities: ${mockResults.low}
+
+      Detailed Findings:
+      ${mockResults.vulnerabilities.map(v => 
+        `\n${v.severity.toUpperCase()} - ${v.title}\n${v.description}`
+      ).join('\n')}
+    `;
+
+    // Create a blob and download it
+    const blob = new Blob([reportContent], { type: 'text/plain' });
+    const url = window.URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `scan-report-${new Date().toISOString().split('T')[0]}.txt`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    window.URL.revokeObjectURL(url);
   };
 
   return (
     <div className="min-h-screen bg-background relative">
       <MatrixBackground />
 
-      <main className="max-w-screen-xl mx-auto px-4 py-8">
+      <main className="max-w-screen-xl mx-auto px-4 py-8 lg:pr-72">
         <div className="flex items-center justify-between mb-8">
           <div className="flex items-center space-x-2">
             <Shield className="h-8 w-8 text-primary" />
