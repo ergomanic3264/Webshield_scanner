@@ -12,14 +12,14 @@ export default function HomePage() {
   return (
     <div className="min-h-screen bg-background relative">
       <MatrixBackground />
-      <nav className="border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+      <nav className="border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 lg:pl-64">
         <div className="max-w-screen-xl mx-auto px-4">
           <div className="flex h-16 items-center justify-between">
-            <div className="flex items-center space-x-2">
+            <div className="flex items-center space-x-2 lg:hidden">
               <Shield className="h-8 w-8 text-primary" />
               <span className="text-xl font-bold">WebShield Scanner</span>
             </div>
-            <div className="flex items-center space-x-4">
+            <div className="flex items-center space-x-4 ml-auto">
               <span>Welcome, {user?.username}</span>
               <Button
                 variant="ghost"
@@ -33,7 +33,7 @@ export default function HomePage() {
         </div>
       </nav>
 
-      <main className="max-w-screen-xl mx-auto px-4 py-8">
+      <main className="max-w-screen-xl mx-auto px-4 py-8 lg:pl-72">
         <div className="text-center mb-12">
           <h1 className="text-4xl font-bold mb-4">
             A Comprehensive Approach to Identifying Web Vulnerabilities
