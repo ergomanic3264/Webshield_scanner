@@ -18,7 +18,7 @@ export default function HomePage() {
               <Shield className="h-8 w-8 text-primary" />
               <span className="text-xl font-bold">Scanning for Threats</span>
             </div>
-            <div className="flex items-center space-x-4 ml-auto">
+            <div className="flex items-center space-x-4 ml-auto mr-16 lg:mr-20">
               <span>Welcome, {user?.username}</span>
             </div>
           </div>

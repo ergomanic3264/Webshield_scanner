@@ -1,12 +1,14 @@
 import { useState } from "react";
 import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
-import { Shield, Home, Search, Info, Mail, Menu } from "lucide-react";
+import { Shield, Home, Search, Info, Mail, Menu, LogOut } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useAuth } from "@/hooks/use-auth";
 
 export function Sidebar() {
   const [isOpen, setIsOpen] = useState(false);
   const [location] = useLocation();
+  const { logoutMutation } = useAuth();
 
   const menuItems = [
     { icon: Home, label: "Home", path: "/" },
@@ -28,7 +30,7 @@ export function Sidebar() {
 
       <div
         className={cn(
-          "fixed top-0 right-0 h-full bg-sidebar/95 backdrop-blur w-64 transform transition-transform duration-200 ease-in-out z-40 border-l border-border/40",
+          "fixed top-0 right-0 h-full bg-sidebar/95 backdrop-blur w-72 transform transition-transform duration-200 ease-in-out z-40 border-l border-border/40",
           isOpen ? "translate-x-0" : "translate-x-full lg:translate-x-0"
         )}
       >
@@ -58,6 +60,18 @@ export function Sidebar() {
               </Link>
             );
           })}
+
+          <Button
+            variant="ghost"
+            className="w-full justify-start px-4 py-2"
+            onClick={() => {
+              logoutMutation.mutate();
+              setIsOpen(false);
+            }}
+          >
+            <LogOut className="h-5 w-5 mr-2" />
+            Logout
+          </Button>
         </nav>
       </div>
     </>
