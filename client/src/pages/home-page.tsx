@@ -16,7 +16,7 @@ export default function HomePage() {
           <div className="flex h-16 items-center justify-between">
             <div className="flex items-center space-x-2 lg:hidden">
               <Shield className="h-8 w-8 text-primary" />
-              <span className="text-xl font-bold">Scanning for Threats</span>
+              <span className="text-xl font-bold">WebShield Scanner</span>
             </div>
             <div className="flex items-center space-x-4 ml-auto mr-16 lg:mr-20">
               <span>Welcome, {user?.username}</span>
