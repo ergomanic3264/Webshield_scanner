@@ -4,12 +4,6 @@ A **real-time web vulnerability assessment tool** built using **Python Flask** �
 
 ---
 
-## 📸 Project Preview
-
-![WebShield Scanner Demo](insert-your-screenshot-or-demo-gif-link-here)
-
----
-
 ## 🚀 Features
 
 - 🖥️ Real-time vulnerability scanning via web UI.
